@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Print 1 to 10 Using Loops</title>
+</head>
+<body>
+    <h2>For Loop</h2>
+    <div id="forLoop"></div>
+    <h2>While Loop</h2>
+    <div id="whileLoop"></div>
+    <h2>Do-While Loop</h2>
+    <div id="doWhileLoop"></div>
+    <script>
+        // For loop
+        let forText = "";
+        for(let i=1; i<=10; i++) {
+            forText += i + " ";
+        }
+        document.getElementById("forLoop").innerText = forText;
+
+        // While loop
+        let whileText = "";
+        let j = 1;
+        while(j <= 10) {
+            whileText += j + " ";
+            j++;
+        }
+        document.getElementById("whileLoop").innerText = whileText;
+
+        // Do-While loop (simulated in JS)
+        let doWhileText = "";
+        let k = 1;
+        do {
+            doWhileText += k + " ";
+            k++;
+        } while(k <= 10);
+        document.getElementById("doWhileLoop").innerText = doWhileText;
+    </script>
+</body>
+</html>

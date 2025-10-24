@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Recommendation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+    .recommendations-section {
+      max-width: 800px;
+      margin: auto;
+    }
+    .recommendations-section h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    .recommendation {
+      background: white;
+      padding: 15px;
+      margin: 15px 0;
+      border-left: 6px solid #2980b9;
+      border-radius: 8px;
+      box-shadow: 0px 3px 6px rgba(0,0,0,0.1);
+    }
+    .recommendation p {
+      font-style: italic;
+      color: #555;
+    }
+    .recommendation h4 {
+      margin-top: 10px;
+      text-align: right;
+      color: #2c3e50;
+    }
+    /* Form styling */
+    .form-section {
+      margin: 20px auto;
+      padding: 15px;
+      background: #ecf0f1;
+      border-radius: 8px;
+      max-width: 600px;
+    }
+    textarea {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #2980b9;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #1f6391;
+    }
+  </style>
+</head>
+<body>
+  <section class="recommendations-section">
+    <h2>Recommendations</h2>
+
+    <!-- Existing Recommendations -->
+    <div id="recommendations-list">
+      <div class="recommendation">
+        <p>"Hasini is a quick learner with strong problem-solving skills."</p>
+        <h4>- Mentor</h4>
+      </div>
+      <div class="recommendation">
+        <p>"Her creativity and dedication stand out in every project."</p>
+        <h4>- Team Lead</h4>
+      </div>
+      <div class="recommendation">
+        <p>"Hasini demonstrates excellent technical knowledge."</p>
+        <h4>- Professor</h4>
+      </div>
+    </div>
+
+    <!-- Add New Recommendation Form -->
+    <div class="form-section">
+      <h3>Add a New Recommendation</h3>
+      <textarea id="newRecText" placeholder="Write your recommendation here..."></textarea>
+      <br>
+      <input type="text" id="newRecAuthor" placeholder="Author name" style="width:100%; padding:10px; margin-bottom:10px;">
+      <br>
+      <button onclick="addRecommendation()">Submit</button>
+    </div>
+  </section>
+
+  <script>
+    function addRecommendation() {
+      let text = document.getElementById("newRecText").value.trim();
+      let author = document.getElementById("newRecAuthor").value.trim();
+
+      if (text && author) {
+        let container = document.createElement("div");
+        container.className = "recommendation";
+        container.innerHTML = `<p>"${text}"</p><h4>- ${author}</h4>`;
+
+        document.getElementById("recommendations-list").appendChild(container);
+
+        // Clear input fields
+        document.getElementById("newRecText").value = "";
+        document.getElementById("newRecAuthor").value = "";
+      } else {
+        alert("Please enter both recommendation text and author name!");
+      }
+    }
+  </script>
+</body>
+</html>
